@@ -44,3 +44,4 @@ player.hideturtle()
 goal.hideturtle()
 goal1.hideturtle()
 goal2.hideturtle()
+#Доделай код

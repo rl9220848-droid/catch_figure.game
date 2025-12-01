@@ -1,0 +1,46 @@
+from turtle import *
+class Sprite(Turtle):
+    def __init__(self, x, y, step=10,shape='cycle', color='black'):#Создаем конструктор класса 
+        super().__init__()#Вызов супер инита
+        self.penup()#Поднятие пера
+        self.goto(x,y)#Перемещение объекта по координатам x,y
+        self.color(color)#Цвет объекта
+        self.shape(shape)#Форма объекта
+        self.step=step#Своиство которое хранит значение переменной для смещения
+    def move_up(self):#Создаем функцию для перемещение объекта наверх
+        self.goto(self.xcor(), self.ycor() + self.step)#С помощью goto перемещаем объект наверх (увеличеваем координату по y , при этом x координата не меняется)
+    def move_down(self):#Создаем функцию для перемещение объекта вниз
+        self.goto(self.xcor(), self.ycor() - self.step)#С помощью goto перемещаем объект вниз(уменьшаем координату по у, при этом х координата не меняется)
+    def move_right(self):#Создаем функцию для перемещение объекта вправо
+        self.goto(self.xcor() + self.step, self.ycor())#С помощью goto перемещаем объект вправо(увеличиваем координату по х, при этом у координата не меняется)
+    def move_left(self):#Создаем функцию для перемещение объекта влево
+        self.goto(self.xcor() - self.step, self.ycor())#С помощью goto перемещаем объект влево(уменьшаем координату по х, этом у координата не меняется)
+    def is_collide(self, sprite):#Создаем метод который определяет столкнулся объект или нет с препятствием
+        dist = self.distance(sprite.xcor(), sprite.ycor())#Создаем переменную которая будет хранить расстояние между объектами
+        if dist < 30:#Если значение переменной больше 30
+            return True #То результат работы функции True
+        else:#Иначе
+            return False#Результат работы функции False
+player = Sprite(50, -200, 10,'circle', 'orange')#Создаем объект класса Sprite    
+goal1 = Sprite(200, 50, 10,'square', 'red')  #Создаем объект класса Sprite
+goal2 = Sprite(-200, -50, 10,'square', 'red')  #Создаем объект класса Sprite  
+goal = Sprite(-50, 200, 10, 'triangle', 'green')#Создаем объект класса Sprite
+
+scr = player.getscreen()#Создание экрана для объекта player 
+scr.listen()#Функция позволяющая экрану реагировать на события 
+
+scr.onkey(player.move_up, 'Up')#Подписка на событие, вызывающая функцию перемещения обьекта наверх при помощи клавиши Up
+scr.onkey(player.move_down, 'Down')#Подписка на событие, вызывающая функцию перемещения обьекта вниз при помощи клавиши Down
+scr.onkey(player.move_right, 'Right')#Подписка на событие, вызывающая функцию перемещения обьекта вправо при помощи клавиши Right
+scr.onkey(player.move_left, 'Left')#Подписка на событие, вызывающая функцию перемещения обьекта влево при помощи клавиши Left
+point = 0 #Вводим счетчик
+while point != 3: #Пока счетчик не равен 3
+    if player.is_collide(goal):
+        player.goto(50,-200)
+        point += 1
+    if player.is_collide(goal1) or player.is_collide(goal2):
+        break
+player.hideturtle()
+goal.hideturtle()
+goal1.hideturtle()
+goal2.hideturtle()
